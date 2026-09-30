@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mina Romany — Network Security Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #070b12;
+    --bg2: #0d1420;
+    --bg3: #111928;
+    --accent: #00d4aa;
+    --accent2: #0084ff;
+    --accent3: #7c3aed;
+    --text: #e8edf5;
+    --text2: #8a9ab5;
+    --text3: #4a5568;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(0,212,170,0.25);
+    --card: rgba(13,20,32,0.85);
+    --glow: rgba(0,212,170,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── GRID BG ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(0,212,170,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,212,170,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(20px);
+    background: rgba(7,11,18,0.8);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo span { color: var(--text2); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+  }
+
+  nav ul li a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  nav ul li a:hover { color: var(--accent); }
+  nav ul li a:hover::after { width: 100%; }
+
+  .nav-cta {
+    padding: 8px 20px;
+    border: 1px solid var(--accent);
+    color: var(--accent) !important;
+    border-radius: 4px;
+    font-size: 12px !important;
+    transition: all 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent) !important;
+    color: var(--bg) !important;
+  }
+
+  .nav-cta::after { display: none !important; }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.2);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    animation: fadeSlideUp 0.6s ease both;
+  }
+
+  .tag-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    animation: fadeSlideUp 0.6s 0.1s ease both;
+    margin-bottom: 20px;
+  }
+
+  .hero-name .line1 { display: block; color: var(--text); }
+  .hero-name .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 28px;
+    animation: fadeSlideUp 0.6s 0.2s ease both;
+  }
+
+  .hero-title span { color: var(--accent); }
+
+  .hero-bio {
+    font-size: 17px;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    animation: fadeSlideUp 0.6s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeSlideUp 0.6s 0.4s ease both;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0,212,170,0.35);
+  }
+
+  .btn-ghost {
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--text2);
+    font-weight: 700;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* Hero Right — terminal card */
+  .hero-terminal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    animation: fadeSlideUp 0.6s 0.5s ease both;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .terminal-bar {
+    background: var(--bg3);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .t-dot.r { background: #ff5f57; }
+  .t-dot.y { background: #febc2e; }
+  .t-dot.g { background: #28c840; }
+
+  .terminal-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    margin-left: 8px;
+  }
+
+  .terminal-body {
+    padding: 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .t-comment { color: var(--text3); }
+  .t-key { color: var(--accent2); }
+  .t-val { color: var(--accent); }
+  .t-str { color: #f9a825; }
+  .t-arr { color: #e879f9; }
+  .t-prompt { color: var(--text3); margin-top: 12px; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 32px;
+  }
+
+  .stat-box {
+    background: var(--bg);
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ── SECTION COMMON ── */
+  .section-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 48px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 60px;
+    color: var(--text);
+  }
+
+  .section-title em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .skill-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .skill-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+  .skill-card:hover::before { transform: scaleX(1); }
+
+  .skill-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.15);
+    color: var(--text2);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  /* ── CERTS ── */
+  #certifications { background: var(--bg); }
+
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .cert-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .cert-card::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .cert-card:hover { transform: translateY(-6px); }
+  .cert-card:hover::after { opacity: 0.4; }
+
+  .cert-logo {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+
+  .cert-vendor {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .cert-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .cert-code {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  .cert-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0,212,170,0.1);
+    border: 1px solid rgba(0,212,170,0.2);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg2); }
+
+  .project-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    transition: all 0.4s ease;
+  }
+
+  .project-card:hover { border-color: var(--border2); }
+
+  .project-header {
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: start;
+    cursor: pointer;
+  }
+
+  .project-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+
+  .project-subtitle {
+    color: var(--text2);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .project-expand {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    align-self: center;
+  }
+
+  .project-expand:hover { border-color: var(--accent); color: var(--accent); }
+
+  .expand-arrow {
+    transition: transform 0.3s ease;
+    font-size: 16px;
+  }
+
+  .project-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+  }
+
+  .project-body.open { max-height: 2000px; }
+  .project-body.open .expand-arrow { transform: rotate(180deg); }
+
+  .project-details {
+    padding: 0 48px 40px;
+    border-top: 1px solid var(--border);
+    padding-top: 32px;
+  }
+
+  .highlight-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .highlight-list li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  .hl-bullet {
+    width: 20px;
+    height: 20px;
+    background: rgba(0,212,170,0.1);
+    border: 1px solid rgba(0,212,170,0.25);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .tech-tag {
+    background: rgba(0,132,255,0.08);
+    border: 1px solid rgba(0,132,255,0.2);
+    color: #60a5fa;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 4px;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .project-link:hover { border-color: var(--accent); }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg); }
+
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 56px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -37px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 4px rgba(0,212,170,0.15);
+  }
+
+  .exp-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text3);
+    margin-bottom: 8px;
+    display: flex;
+    gap: 16px;
+  }
+
+  .exp-date { color: var(--accent); }
+
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+
+  .exp-company {
+    font-size: 15px;
+    color: var(--text2);
+    margin-bottom: 20px;
+  }
+
+  .exp-company span { color: var(--accent2); }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .exp-bullets li {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.7;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg2); }
+
+  .edu-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: center;
+    max-width: 800px;
+    transition: all 0.3s;
+  }
+
+  .edu-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+
+  .edu-gpa {
+    text-align: center;
+  }
+
+  .gpa-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+
+  .gpa-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .edu-info-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .edu-school {
+    font-size: 16px;
+    color: var(--text2);
+    margin-bottom: 4px;
+  }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--text3);
+  }
+
+  /* ── ACTIVITIES ── */
+  .activity-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    max-width: 800px;
+    margin-top: 32px;
+    transition: all 0.3s;
+  }
+
+  .activity-card:hover { border-color: var(--border2); }
+
+  .act-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .act-org {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 16px;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--bg);
+    text-align: center;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 800px;
+    margin: 0 auto 60px;
+  }
+
+  .contact-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .contact-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    background: rgba(0,212,170,0.05);
+  }
+
+  .contact-icon { font-size: 28px; }
+
+  .contact-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .contact-val {
+    font-size: 13px;
+    color: var(--text);
+    word-break: break-all;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  footer span { color: var(--accent); }
+
+  .cert-dates {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .cert-date-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text2);
+  }
+
+  .exam-bars {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .exam-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+  }
+
+  .exam-bar-row span { width: 120px; flex-shrink: 0; }
+
+  .bar-track {
+    flex: 1;
+    height: 5px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 100px;
+  }
+
+  .ccna-modules {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ccna-module {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .module-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent2);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .module-name {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .module-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  .cert-highlight {
+    grid-column: span 2;
+  }
+
+  @media (max-width: 768px) {
+    .cert-highlight { grid-column: span 1; }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: all 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+
+  /* ── LIGHTBOX ── */
+  .lightbox-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+    backdrop-filter: blur(8px);
+  }
+  .lightbox-overlay.active { display: flex; }
+  .lightbox-overlay img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 12px;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.8);
+    cursor: default;
+    object-fit: contain;
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 20px; right: 24px;
+    font-size: 32px;
+    color: white;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    line-height: 1;
+    z-index: 10000;
+  }
+  .lightbox-close:hover { opacity: 1; }
+
+  /* ── CURSOR GLOW ── */
+  .cursor-glow {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0,212,170,0.06) 0%, transparent 70%);
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    transition: left 0.1s, top 0.1s;
+  }
+
+  /* ── LANG PILLS ── */
+  .lang-row {
+    display: flex;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .lang-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 10px 20px;
+  }
+
+  .lang-flag { font-size: 20px; }
+
+  .lang-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+    #hero { padding: 100px 24px 60px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .section-wrap { padding: 60px 24px; }
+    .project-header { padding: 24px; grid-template-columns: 1fr; }
+    .project-details { padding: 0 24px 24px; padding-top: 24px; }
+    .edu-card { grid-template-columns: 1fr; text-align: center; }
+    nav ul li a.nav-cta { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox(event)">
+  <span class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('active')">×</span>
+  <img id="lightbox-img" src="" alt="Certificate">
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MR<span>.</span></div>
+  <ul>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">
+        <span class="tag-dot"></span>
+        Available for opportunities
+      </div>
+
+      <h1 class="hero-name">
+        <span class="line1">Mina</span>
+        <span class="line2">Romany</span>
+      </h1>
+
+      <p class="hero-title">
+        <span>$</span> whoami → SOC Engineer
+      </p>
+
+      <p class="hero-bio">
+        I’m SOC Engineer with hands-on experience in security monitoring, threat detection, incident analysis, and network security and holding a Business Information Technology Bachelor's degree A+ 3.81/4.0 GPA.
+        <br> 
+        My technical background includes working with SIEM and security platforms such as Splunk, ELK Stack, QRadar, FortiSIEM, FortiAnalyzer, and Security Onion, with practical experience in log analysis, alert triage, threat detection, and SOAR workflows. I also have a strong foundation in network security, including FortiGate, FortiManager, IPS, VPNs, VLANs, routing, Active Directory, and security profiles.
+        <br>
+        Through intensive SOC and Fortinet cybersecurity training, I’ve developed practical skills in investigating security events, analyzing network traffic, configuring security controls, and understanding the incident detection and response lifecycle.
+        <br>
+        I hold Cisco CCNA, Network Security, CyberOps and multiple Fortinet certifications (NSE 4 FortiOS, NSE 6 FortiManager Administrator, NSE 6 Secure Network) and continuously work on strengthening my skills in SOC operations, threat detection, digital forensics, and cybersecurity.
+        <br>
+        I’m particularly interested in opportunities where I can contribute to a security team, investigate real-world threats, and continue developing as a cybersecurity professional.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View Projects →</a>
+        <a href="mailto:minaromany2081@gmail.com" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="hero-terminal">
+        <div class="terminal-bar">
+          <div class="t-dot r"></div>
+          <div class="t-dot y"></div>
+          <div class="t-dot g"></div>
+          <span class="terminal-title">profile.json</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-comment">// engineer profile</span></div>
+          <div>{</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-str">"Mina Romany"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-str">"SOC Engineer"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-str">"Cairo, Egypt 🇪🇬"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"gpa"</span>: <span class="t-val">3.81</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"certs"</span>: <span class="t-arr">[</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"CCNA"</span>,<span class="t-str">"Network Security"</span>,<span class="t-str">"CyberOps"</span>, <span class="t-str">"NSE4"</span>, <span class="t-str">"NSE6"</span></div>
+          <div>&nbsp;&nbsp;<span class="t-arr">]</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"focus"</span>: <span class="t-str">"Cybersecurity"</span></div>
+          <div>}</div>
+          <div class="t-prompt">▋</div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-num">3.81</span>
+          <span class="stat-label">GPA / 4.0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">10+</span>
+          <span class="stat-label">Certifications</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">1+</span>
+          <span class="stat-label">Projects</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap">
+    <div class="section-label reveal">Technical Stack</div>
+    <h2 class="section-title reveal">What I <em>Build With</em></h2>
+
+     <div class="skills-grid">
+      <div class="skill-card reveal">
+        <span class="skill-icon">🖥️</span>
+        <div class="skill-name">SOC</div>
+        <div class="skill-tags">
+          <span class="tag">Splunk</span>
+          <span class="tag">ELK Stack</span>
+          <span class="tag">QRadar</span>
+          <span class="tag">FortiSIEM</span>
+          <span class="tag">FortiAnalyzer</span>
+          <span class="tag">Security Onion</span>
+          <span class="tag">SOAR playbook automation</span>
+          <span class="tag">Log analysis</span>
+          <span class="tag">alert triage</span>
+          <span class="tag">incident detection</span>
+          <span class="tag">incident response</span>
+          <span class="tag">Malware analysis</span>
+          <span class="tag">Digital Forinsics</span>
+        </div>
+      </div>
+  
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <span class="skill-icon">🛡️</span>
+        <div class="skill-name">Fortinet</div>
+        <div class="skill-tags">
+          <span class="tag">FortiGate NGFW</span>
+          <span class="tag">FortiManager</span>
+          <span class="tag">FortiOS</span>
+          <span class="tag">Security Fabric</span>
+          <span class="tag">IPS</span>
+          <span class="tag">SD-WAN</span>
+          <span class="tag">VPN</span>
+          <span class="tag">HA </span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <span class="skill-icon">🌐</span>
+        <div class="skill-name">Networking</div>
+        <div class="skill-tags">
+          <span class="tag">VLAN</span>
+          <span class="tag">Inter-VLAN Routing</span>
+          <span class="tag">OSPF</span>
+          <span class="tag">NAT</span>
+          <span class="tag">Subnetting</span>
+          <span class="tag">DHCP </span>
+          <span class="tag">Static & Dynamic Routing</span>
+          <span class="tag">STP</span>
+
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <span class="skill-icon">🔐</span>
+        <div class="skill-name">Security</div>
+        <div class="skill-tags">
+          <span class="tag">IPsec VPN (IKEv1/v2)</span>
+          <span class="tag">LDAP/AD Integration</span>
+          <span class="tag">Web Filtering</span>
+          <span class="tag">Antivirus</span>
+          <span class="tag">Application Control</span>
+          <span class="tag">SSL Inspection</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <span class="skill-icon">🔧</span>
+        <div class="skill-name">Tools & Platforms</div>
+        <div class="skill-tags">
+          <span class="tag">VMware</span>
+          <span class="tag">Virtual Box</span>
+          <span class="tag">GNS3</span>
+          <span class="tag">Packet Tracer</span>
+          <span class="tag">Windows Server 2016</span>
+          <span class="tag">Active Directory</span>
+           <span class="tag">Wire Shark</span>
+          <span class="tag">CyberChef</span>
+          <span class="tag">Nmap</span>
+          <span class="tag">Purb Suit</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-wrap">
+    <div class="section-label reveal">Credentials</div>
+    <h2 class="section-title reveal">Certi<em>fications</em></h2>
+
+    <div class="certs-grid">
+
+      <!-- FCP -->
+      <div class="cert-card reveal cert-highlight">
+        <div class="cert-badge" >NSE 6 · Active</div>
+        <div class="cert-images" style="display:flex;gap:12px;align-items:center;margin-bottom:16px;">
+  <img src="fortinet-nse-6-certified-in-secure-networking.png" alt="FCP Badge" style="width:72px;height:72px;object-fit:contain;border-radius:8px;">
+  <img src="NSE 6 Secure Network.png" alt="FCP Certificate" style="height:72px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);cursor:pointer;" onclick="openLightbox(this.src)">
+</div>
+        <div class="cert-vendor" style="color:#f87171;">Fortinet</div>
+        <div class="cert-name">Fortinet NSE 6 Secure Network</div>
+        <div class="cert-code" style="color:var(--text2);font-size:13px;margin-top:4px;">Secure Networking</div>
+        <div class="cert-dates">
+          <span class="cert-date-item">📅 Achieved: <strong>Feb 23, 2026</strong></span>
+          <span class="cert-date-item">✅ Valid until: <strong>Feb 23, 2028</strong></span>
+          <span class="cert-date-item" style="font-size:10px;color:var(--text3);">Validation: 6487615512MR</span>
+        </div>
+      </div>
+
+      <!-- NSE 4 -->
+      <div class="cert-card reveal">
+        <div class="cert-badge">NSE 4 · Active</div>
+        <div class="cert-images" style="display:flex;gap:12px;align-items:center;margin-bottom:16px;margin-top:25px;">
+    <img src="NSE4_Badge.jpeg" alt="NSE4 Badge" style="width:72px;height:72px;object-fit:contain;border-radius:8px;">
+    <img src="NSE4_Exam.jpeg" alt="NSE4 Exam Report" style="height:72px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);cursor:pointer;" onclick="openLightbox(this.src)">
+    <img src="NSE4.png" alt="NSE4 Exam Report" style="height:72px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);cursor:pointer;" onclick="openLightbox(this.src)">
+
+   </div>
+        <div class="cert-vendor" style="color:#fb923c;">Fortinet</div>
+        <div class="cert-name">FortiOS 7.6 </div>
+        <div class="cert-code">Network Security Expert Level 4</div>
+        <div class="cert-dates">
+          <span class="cert-date-item">📅 Exam: <strong>Jan 19, 2026</strong></span>
+          <span class="cert-date-item" style="color:var(--text3);font-size:11px;">Reg: 526234179</span>
+        </div>
+        <div class="exam-bars">
+          <div class="exam-bar-row"><span>Deployment & Config</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div></div>
+          <div class="exam-bar-row"><span>Firewall & Auth</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div></div>
+          <div class="exam-bar-row"><span>Content Inspection</span><div class="bar-track"><div class="bar-fill" style="width:78%"></div></div></div>
+          <div class="exam-bar-row"><span>Routing</span><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div></div>
+          <div class="exam-bar-row"><span>VPN</span><div class="bar-track"><div class="bar-fill" style="width:98%"></div></div></div>
+        </div>
+      </div>
+
+      <!-- NSE 5 -->
+      <div class="cert-card reveal">
+        <div class="cert-badge">NSE 6 · Active</div>
+        <div class="cert-images" style="display:flex;gap:12px;align-items:center;margin-bottom:16px;">
+  <img src="fortinet-fortimanager-7-6-0-administrator.png" alt="NSE5 Badge" style="width:72px;height:72px;object-fit:contain;border-radius:8px;">
+  <img src="NSE5_Exam.jpeg" alt="NSE5 Exam Report" style="height:72px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);cursor:pointer;" onclick="openLightbox(this.src)">
+
+</div>
+        <div class="cert-vendor" style="color:#fb923c;">Fortinet</div>
+        <div class="cert-name">FortiManager 7.6 Administrator</div>
+        <div class="cert-code">Network Security Expert Level 6</div>
+        <div class="cert-dates">
+          <span class="cert-date-item">📅 Exam: <strong>Feb 23, 2026</strong></span>
+          <span class="cert-date-item" style="color:var(--text3);font-size:11px;">Reg: 529012436</span>
+        </div>
+        <div class="exam-bars">
+          <div class="exam-bar-row"><span>Administration</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></div>
+          <div class="exam-bar-row"><span>Device Manager</span><div class="bar-track"><div class="bar-fill" style="width:83%"></div></div></div>
+          <div class="exam-bar-row"><span>Policy & Objects</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div>
+          <div class="exam-bar-row"><span>Advanced Config</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div></div>
+          <div class="exam-bar-row"><span>Troubleshooting</span><div class="bar-track"><div class="bar-fill" style="width:78%"></div></div></div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+<div class="cert-card reveal">
+        <div class="cert-badge">Network Security · Passed</div>
+        <div class="cert-images" style="display:flex;gap:12px;align-items:center;margin-bottom:16px;margin-top:25px;">
+  <img src="network-security_badge.png" alt="NSE5 Badge" style="width:72px;height:72px;object-fit:contain;border-radius:8px;">
+  <img src="network-security-cert1.png" alt="NSE5 Exam Report" style="height:72px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);cursor:pointer;" onclick="openLightbox(this.src)">
+  <img src="network-security-cert2.png" alt="NSE5 Exam Report" style="height:72px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);cursor:pointer;" onclick="openLightbox(this.src)">
+
+</div>
+        <div class="cert-vendor" style="color:#fb923c;">Cisco</div>
+        <div class="cert-name">Network Security</div>
+        <div class="cert-dates">
+          <span class="cert-date-item">📅 Exam: <strong>sept , 2026</strong></span>
+        </div>
+         <div class="cert-dates" style="margin-top:12px;">
+          <span class="cert-date-item" style="color:var(--text3);font-size:11px;">NTI-CyberSecurity · Cisco Networking Academy</span>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+      <!-- CCNA -->
+      <div class="cert-card reveal">
+        <div class="cert-badge">CCNA · Passed</div>
+        <div class="cert-images" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
+  <img src="CCNA_Semester_1_Badge.jpeg" alt="CCNA S1 Badge" style="width:54px;height:54px;object-fit:contain;border-radius:6px;">
+  <img src="CCNA_Semester_2_Badge.jpeg" alt="CCNA S2 Badge" style="width:54px;height:54px;object-fit:contain;border-radius:6px;">
+  <img src="CCNA_Semester_3_Badge.jpeg" alt="CCNA S3 Badge" style="width:54px;height:54px;object-fit:contain;border-radius:6px;">
+</div>
+        <div class="cert-vendor">Cisco</div>
+        <div class="cert-name">Cisco Certified Network Associate</div>
+        <div class="cert-code">3 Course Modules Completed</div>
+        <div class="ccna-modules">
+          <div class="ccna-module">
+            <span class="module-dot"></span>
+            <div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <img src="CCNA_Semester_1.jpeg" alt="CCNA S1 Cert" style="height:40px;border-radius:4px;cursor:pointer;border:1px solid rgba(255,255,255,0.1);" onclick="openLightbox(this.src)">
+                <div>
+                  <div class="module-name">Introduction to Networks</div>
+                  <div class="module-date">Completed Aug 23, 2025</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ccna-module">
+            <span class="module-dot"></span>
+            <div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <img src="CCNA_Semester_2.jpeg" alt="CCNA S2 Cert" style="height:40px;border-radius:4px;cursor:pointer;border:1px solid rgba(255,255,255,0.1);" onclick="openLightbox(this.src)">
+                <div>
+                  <div class="module-name">Switching, Routing & Wireless Essentials</div>
+                  <div class="module-date">Completed Sep 30, 2025</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ccna-module">
+            <span class="module-dot"></span>
+            <div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <img src="CCNA_Semester_3.jpeg" alt="CCNA S3 Cert" style="height:40px;border-radius:4px;cursor:pointer;border:1px solid rgba(255,255,255,0.1);" onclick="openLightbox(this.src)">
+                <div>
+                  <div class="module-name">Enterprise Networking, Security & Automation</div>
+                  <div class="module-date">Completed Oct 25, 2025</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cert-dates" style="margin-top:12px;">
+          <span class="cert-date-item" style="color:var(--text3);font-size:11px;">NTI-CyberSecurity · Cisco Networking Academy</span>
+        </div>
+      </div>
+
+    </div>
+
+
+
+
+
+
+    
+          
+
+          
+          
+        </div>
+        <div class="cert-dates" style="margin-top:12px;">
+          <span class="cert-date-item" style="color:var(--text3);font-size:11px;">NTI-CyberSecurity · Cisco Networking Academy</span>
+        </div>
+      </div>
+
+    </div>
+
+    
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-label reveal">Portfolio</div>
+    <h2 class="section-title reveal">Featured <em>Projects</em></h2>
+
+    <!-- Project 1 -->
+    <div class="project-card reveal">
+      <div class="project-header" onclick="toggleProject('p1')">
+        <div>
+          <div class="project-meta">2025 · DEPI Graduation Project · NTI</div>
+          <div class="project-name">Courses Center Network</div>
+          <div class="project-subtitle">Production-grade multi-site enterprise network for a training center spanning HQ and a Branch office, built entirely on the Fortinet Security Fabric ecosystem.</div>
+        </div>
+        <div class="project-expand" id="p1-btn">
+          <span>Expand</span>
+          <span class="expand-arrow">▼</span>
+        </div>
+      </div>
+
+      <div class="project-body" id="p1">
+        <div class="project-details">
+          <ul class="highlight-list">
+            <li>
+              <div class="hl-bullet">01</div>
+              <span>Deployed two FortiGate VM64 units in an Active/Passive HA cluster using FGCP (FortiGate Clustering Protocol) with priority-based failover — achieving full config sync and zero-downtime failover capability.</span>
+            </li>
+            <li>
+              <div class="hl-bullet">02</div>
+              <span>Designed a Zero-Trust-aligned VLAN segmentation model isolating departments: Lab (VLAN 10), IT (VLAN 20), Staff (VLAN 30), Guest (VLAN 70), and a dedicated Server VLAN (172.16.1.0/24).</span>
+            </li>
+            <li>
+              <div class="hl-bullet">03</div>
+              <span>Deployed Site-to-Site IPsec VPN (IKEv2) between HQ HA cluster and Branch FortiGate with full bi-directional VLAN reachability, plus a Remote-Access Dial-Up IPsec VPN for Windows and Android clients with XAUTH authentication.</span>
+            </li>
+            <li>
+              <div class="hl-bullet">04</div>
+              <span>Integrated Windows Server 2016 Active Directory via LDAP and mapped AD groups (Lab, IT, Staff, SOC, Red Team) to FortiGate firewall user groups for identity-based policy enforcement.</span>
+            </li>
+            <li>
+              <div class="hl-bullet">05</div>
+              <span>Engineered per-group security profiles: custom Web Filters, dual IPS sensors (client-side and server-side), AV profiles, and Application Control rules blocking P2P/torrents while allowing productivity tools.</span>
+            </li>
+            <li>
+              <div class="hl-bullet">06</div>
+              <span>Established Fortinet Security Fabric with Active Directory as a Fabric Connector for enhanced user awareness, device inventory, and event correlation across all FortiGate units.</span>
+            </li>
+          </ul>
+
+          <div class="tech-stack">
+            <span class="tech-tag">FortiGate</span>
+            <span class="tech-tag">FortiOS</span>
+            <span class="tech-tag">Fortinet Security Fabric</span>
+            <span class="tech-tag">IPsec VPN (IKEv2)</span>
+            <span class="tech-tag">XAUTH</span>
+            <span class="tech-tag">LDAP/AD</span>
+            <span class="tech-tag">FGCP HA</span>
+            <span class="tech-tag">VLAN/802.1Q</span>
+            <span class="tech-tag">IPS</span>
+            <span class="tech-tag">Web Filtering</span>
+            <span class="tech-tag">Application Control</span>
+            <span class="tech-tag">DPI/SSL Inspection</span>
+            <span class="tech-tag">DHCP Relay</span>
+            <span class="tech-tag">VMware</span>
+            <span class="tech-tag">GNS3</span>
+          </div>
+
+          <a href="https://github.com/minous-rsm/Advanced-FortiGate-Security-Profiles" class="project-link" target="_blank">
+            GitHub Repository →
+          </a>
+
+          <div style="margin-top:32px;">
+            <div class="project-meta" style="margin-bottom:12px;">Network Topology Diagram</div>
+            <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;overflow:hidden;">
+              <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);margin-bottom:12px;">HQ (Active/Passive HA Cluster) ←→ IPsec VPN ←→ Branch</div>
+              <img src="the_topology.jpeg" alt="Network Topology" style="width:100%;border-radius:8px;margin-bottom:16px;cursor:pointer;border:1px solid rgba(255,255,255,0.08);" onclick="openLightbox(this.src)">
+                <defs>
+                  <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#00d4aa" opacity="0.7"/>
+                  </marker>
+                </defs>
+               
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <div class="section-label reveal">Background</div>
+    <h2 class="section-title reveal">Work <em>Experience</em></h2>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="exp-meta">
+          <span class="exp-date">4 Months</span>
+          <span>Smart Village, Egypt</span>
+        </div>
+        <div class="exp-role">SOC Engineer Trainee</div>
+        <div class="exp-company">NTI · <span>Digital Egyptian Youth (DEY) Hire-Ready Program </span> 420-hour SOC Engineering track (294 technical hours + 126 professional development hours via AUC)</div>
+        <div style="margin:12px 0;">
+          <img src="hire-ready.png" alt="DEPI Certificate" style="max-width:360px;width:100%;border-radius:8px;border:1px solid rgba(255,255,255,0.1);cursor:pointer;" onclick="openLightbox(this.src)">
+        </div>
+        <ul class="exp-bullets">
+          <li>Monitored and analyzed security alerts across 6 SIEM and log-analysis platforms (Splunk, ELK Stack, IBM QRadar, FortiSIEM, FortiAnalyzer, Security Onion), performing triage and event correlation to separate genuine incidents from false positives.</li>
+          <li>Analyzed security logs from FortiGate, FortiAnalyzer, Windows, Linux, Active Directory, and network infrastructure, using FortiAnalyzer for centralized security analytics and reporting.</li>
+          <li>Investigated suspicious network and endpoint activity and anomalous behavior using Security Onion, Wireshark, and traffic analysis, applying Cisco CyberOps skills to network security monitoring and threat detection.</li>
+          <li>Practiced the incident response lifecycle, including containment, investigation, escalation, and documentation of findings, incident timelines, root causes, and recommended remediation.</li>
+          <li>Worked with SIEM correlation rules, dashboards, and alerting to improve threat detection and monitoring coverage.</li>
+          <li>Applied threat hunting fundamentals using Indicators of Compromise (IOCs), traffic analysis, and log correlation, and mapped observed attack activity to MITRE ATT&CK tactics and techniques.</li>
+          <li>Practiced SOAR playbook workflows to streamline alert enrichment, investigation, and response actions.</li>
+          <li>Completed 126 hours of professional development through AUC (Business English, Career Development, Essential Workplace Skills), strengthening incident reporting and cross-team communication.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  
+
+
+
+
+
+
+<div class="section-wrap">
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="exp-meta">
+          <span class="exp-date">Jun 2025 – Dec 2025</span>
+          <span>Cairo, Egypt</span>
+        </div>
+        <div class="exp-role">Fortinet Cybersecurity Engineer Trainee</div>
+        <div class="exp-company">NTI · <span>Digital Egypt Pioneers Initiative (DEPI)</span></div>
+        <div style="margin:12px 0;">
+          <img src="DEPI_Certificate.jpeg" alt="DEPI Certificate" style="max-width:360px;width:100%;border-radius:8px;border:1px solid rgba(255,255,255,0.1);cursor:pointer;" onclick="openLightbox(this.src)">
+        </div>
+        <ul class="exp-bullets">
+          <li>Completed the Fortinet Cybersecurity Engineer track with hands-on experience in FortiGate NGFW deployment, policy management, and security profile configuration.</li>
+          <li>Configured and managed FortiGate firewalls including interface setup, VLAN segmentation, inter-VLAN routing, and NAT policies across multi-site environments.</li>
+          <li>Implemented IPsec Site-to-Site and Remote-Access VPN tunnels, troubleshooting cipher compatibility and Phase 1/Phase 2 proposal mismatches.</li>
+          <li>Integrated Windows Server 2016 Active Directory with FortiGate via LDAP for centralized, identity-based authentication and role-based access control.</li>
+          <li>Applied layered security profiles (Web Filter, Antivirus, IPS, Application Control) tailored per user group with SSL/deep packet inspection across all outbound policies.</li>
+          <li>Deployed FortiManager for centralized device management and policy orchestration across multiple FortiGate units.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <div class="section-wrap">
+    <div class="section-label reveal">Background</div>
+    <h2 class="section-title reveal">Student <em>Activities</em></h2>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="exp-meta">
+          <span class="exp-date">Oct 2024 – Sep 2025</span>
+          <span>CIC - Zayed Campus</span>
+        </div>
+        <div class="exp-role">Project Management Department Member</div>
+        <div class="exp-company">Enactus · <span> Egypt </span></div>
+        <div style="margin:12px 0;">
+          <img src="Enactus_Certificate.jpeg" alt="Enactus Certificate" style="max-width:360px;width:100%;border-radius:8px;border:1px solid rgba(255,255,255,0.1);cursor:pointer;" onclick="openLightbox(this.src)">
+        </div>
+        <ul class="exp-bullets">
+          <li>Contributed to planning and execution of multiple community projects by managing timelines and allocating resources across a multidisciplinary team. </li>
+          <li>Developed and presented project proposals to leadership, demonstrating strong communication and strategic planning skills.</li>
+          <li>Participated in the full project lifecycle from initial concept to final delivery, gaining hands-on experience in project management methodologies. </li>
+         </ul>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-wrap">
+    <div class="section-label reveal">Academic</div>
+    <h2 class="section-title reveal">Edu<em>cation</em></h2>
+
+    <div class="edu-card reveal">
+      <div class="edu-gpa">
+        <span class="gpa-num">3.81</span>
+        <span class="gpa-label">GPA / 4.0</span>
+      </div>
+      <div>
+        <div class="edu-info-label">Graduated</div>
+        <div class="edu-degree">Bachelor of Business Information Technology (BIT)</div>
+        <div class="edu-school">Cape Breton University</div>
+        <div class="edu-year">2022 – 2026 · A+ Grade</div>
+      </div>
+    </div>
+
+   
+
+    <div class="lang-row reveal">
+      <div class="lang-pill">
+        <span class="lang-flag">🇪🇬</span>
+        <span class="lang-name">Arabic</span>
+        <span class="lang-level">Native</span>
+      </div>
+      <div class="lang-pill">
+        <span class="lang-flag">🇬🇧</span>
+        <span class="lang-name">English</span>
+        <span class="lang-level">B2 Upper-Intermediate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="section-label reveal" style="justify-content:center;">Contact</div>
+    <h2 class="section-title reveal" style="text-align:center;">Let's <em>Connect</em></h2>
+    <p class="reveal" style="color:var(--text2); max-width:520px; margin:0 auto 48px; text-align:center; font-size:17px;">
+      I'm actively looking for internships and full-time opportunities in network security. Let's build something secure together.
+    </p>
+
+    <div class="contact-grid reveal">
+      <a href="mailto:minaromany2081@gmail.com" class="contact-card">
+        <span class="contact-icon">✉️</span>
+        <span class="contact-type">Email</span>
+        <span class="contact-val">minaromany2081@gmail.com</span>
+      </a>
+
+      <a href="https://github.com/minous-rsm" class="contact-card" target="_blank">
+        <span class="contact-icon">💻</span>
+        <span class="contact-type">GitHub</span>
+        <span class="contact-val">minous-rsm</span>
+      </a>
+      <a href="https://www.linkedin.com/in/mina-romany-00aba3304?utm_source=share_via&utm_content=profile&utm_medium=member_ios" class="contact-card" target="_blank>
+        <span class="contact-icon">🔗</span>
+        <span class="contact-type">LinkedIn</span>
+        <span class="contact-val">View Profile</span>
+      </a>
+      <a href="https://www.credly.com/users/mina-romany.7d37abbd/badges#credly" class="contact-card" target="_blank>
+        <span class="contact-icon">🛡️</span>
+        <span class="contact-type">Credly</span>
+        <span class="contact-val">View Profile</span>
+      </a>
+    </div>
+
+    <div class="reveal" style="display:flex; justify-content:center;">
+      <a href="mailto:minaromany2081@gmail.com" class="btn-primary">Send a Message →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built for <span>Mina Romany</span> · Cairo, Egypt · 2025</p>
+</footer>
+
+<script>
+
+  // Lightbox
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(e) {
+    if (e.target === document.getElementById('lightbox') || e.target.classList.contains('lightbox-close')) {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Cursor glow
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // Project toggle
+  function toggleProject(id) {
+    const body = document.getElementById(id);
+    const btn = document.getElementById(id + '-btn');
+    const arrow = btn.querySelector('.expand-arrow');
+    const label = btn.querySelector('span:first-child');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open');
+    arrow.style.transform = isOpen ? '' : 'rotate(180deg)';
+    label.textContent = isOpen ? 'Expand' : 'Collapse';
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+
+  // Stagger reveal cards
+  document.querySelectorAll('.skills-grid .skill-card, .certs-grid .cert-card').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.08) + 's';
+  });
+
+  // Nav active link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav ul li a');
+
+  window.addEventListener('scroll', () => {
+    const scrollPos = window.scrollY + 100;
+    sections.forEach(section => {
+      if (scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+        navLinks.forEach(link => {
+          link.style.color = '';
+          if (link.getAttribute('href') === '#' + section.id) {
+            link.style.color = 'var(--accent)';
+          }
+        });
+      }
+    });
+  });
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.background =
+      window.scrollY > 50 ? 'rgba(7,11,18,0.95)' : 'rgba(7,11,18,0.8)';
+  });
+</script>
+</body>
+</html>
